@@ -1,9 +1,47 @@
-from flask import Flask,render_template
+from flask import Flask,render_template,request,redirect
 
+import sqlite3
+
+def connect_db():
+    my_db=sqlite3.connect('example.db')
+    
+    return my_db
+conn=connect_db()
+conn.execute('''
+CREATE TABLE IF NOT EXISTS users( 
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+tovar TEXT NOT NULL,
+price INTEGER NOT NULL,
+magliwmat TEXT NOT NULL)
+''')
+
+def add_to_db(name,price,info):
+    conn=connect_db()
+    conn.execute('''
+    INSERT INTO users(tovar,price,magliwmat)
+    VALUES(?,?,?)
+    ''', (name,price,info))
+    conn.commit()
+    conn.close()
 app=Flask(__name__)
+
+
+
 @app.route('/')
 def homapage():
     datas=['Rasul','Guldana','Periza','Shahlo','Roza']
     return render_template('home.html',datas=datas)
+@app.route('/add_product',methods=['POST','GET'])
+def add_pr():
+    if request.method=='POST':
+
+        tovar=request.form.get('tovar')
+        price=request.form.get('price')
+        info=request.form.get('magliwmat')
+        print(tovar,price,info)
+        add_to_db(name=tovar,price=price,info=info)
+        return redirect('/')
+
+    return render_template('add.html')    
 if __name__=='__main__':
     app.run(debug=True)
