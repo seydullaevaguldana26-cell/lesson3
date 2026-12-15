@@ -3,13 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Blue | Saytimiz</title>
+    <title>Bright Shop | Saytimiz</title>
     <style>
         :root {
-            color-scheme: dark;
-            font-family: "Segoe UI", sans-serif;
-            background: #070b16;
-            color: #edf5ff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #172554;
         }
 
         * {
@@ -19,39 +17,37 @@
         body {
             min-height: 100vh;
             margin: 0;
-            padding: 48px 20px;
+            padding: 44px 20px;
             display: grid;
             place-items: center;
             overflow-x: hidden;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(19, 93, 196, 0.24), transparent 55%),
-                linear-gradient(145deg, #070b16 0%, #0b1224 55%, #080d1a 100%);
+                radial-gradient(circle at 12% 18%, rgba(255, 224, 76, 0.8), transparent 22%),
+                radial-gradient(circle at 88% 78%, rgba(255, 107, 181, 0.45), transparent 28%),
+                linear-gradient(135deg, #dff8ff 0%, #eef2ff 48%, #ffe9f3 100%);
         }
 
         body::before,
         body::after {
             position: fixed;
             z-index: 0;
-            width: 280px;
-            height: 280px;
-            border: 1px solid rgba(47, 150, 255, 0.12);
+            width: 230px;
+            height: 230px;
             border-radius: 50%;
             content: "";
             pointer-events: none;
         }
 
         body::before {
-            top: -150px;
-            left: -100px;
-            box-shadow: 0 0 90px rgba(0, 119, 255, 0.12);
+            top: -115px;
+            right: -80px;
+            background: rgba(255, 75, 139, 0.16);
         }
 
         body::after {
-            right: -120px;
-            bottom: -170px;
-            width: 360px;
-            height: 360px;
-            box-shadow: 0 0 100px rgba(0, 214, 255, 0.08);
+            left: -100px;
+            bottom: -115px;
+            background: rgba(64, 201, 255, 0.22);
         }
 
         main {
@@ -60,31 +56,29 @@
             width: min(100%, 680px);
             padding: clamp(30px, 7vw, 58px);
             overflow: hidden;
-            border: 1px solid rgba(112, 177, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.88);
             border-radius: 24px;
-            background: linear-gradient(150deg, rgba(17, 29, 52, 0.94), rgba(10, 17, 33, 0.97));
-            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 45px rgba(0, 119, 255, 0.08);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 24px 70px rgba(79, 70, 229, 0.18);
         }
 
         main::before {
             position: absolute;
             top: 0;
-            left: 12%;
-            width: 76%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #39b7ff, transparent);
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #ff4d9d, #ffb800, #28c76f, #36a3ff, #7c4dff);
             content: "";
-            box-shadow: 0 0 18px #168fff;
         }
 
         h1 {
             margin: 0 0 30px;
-            color: #f2f8ff;
+            color: #5b21b6;
             font-size: clamp(1.7rem, 5vw, 2.45rem);
             font-weight: 700;
             line-height: 1.2;
             letter-spacing: -0.04em;
-            text-shadow: 0 0 24px rgba(60, 164, 255, 0.3);
         }
 
         ul {
@@ -99,31 +93,49 @@
         li {
             position: relative;
             padding: 16px 18px 16px 42px;
-            border: 1px solid rgba(116, 165, 226, 0.14);
+            border: 1px solid #bcdcff;
             border-radius: 12px;
-            background: rgba(18, 33, 57, 0.72);
-            color: #d7e8ff;
+            background: linear-gradient(135deg, #fff8b6, #c9efff);
+            color: #1e3a8a;
             font-size: 1rem;
-            transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+            font-weight: 700;
+            transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
         }
 
         li::before {
             position: absolute;
             top: 50%;
             left: 18px;
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: #42c8ff;
+            background: #ff4d9d;
             content: "";
             transform: translateY(-50%);
-            box-shadow: 0 0 12px rgba(66, 200, 255, 0.9);
+            box-shadow: 0 0 12px rgba(255, 77, 157, 0.7);
         }
 
         li:hover {
             transform: translateY(-2px);
-            border-color: rgba(66, 174, 255, 0.55);
-            background: rgba(23, 48, 82, 0.9);
+            border-color: #36a3ff;
+            box-shadow: 0 10px 24px rgba(54, 163, 255, 0.16);
+        }
+
+        .add-button {
+            display: block;
+            width: fit-content;
+            margin: 26px auto 0;
+            padding: 13px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #36a3ff, #7c4dff);
+            color: #ffffff;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 12px 24px rgba(54, 163, 255, 0.22);
+        }
+
+        .add-button:hover {
+            transform: translateY(-2px);
         }
 
         @media (max-width: 480px) {
@@ -149,6 +161,7 @@
             <li>{{at}}</li>
         {%  endfor  %}
         </ul>
+        <a class="add-button" href="/add_product">+ Jańa tovar qosıw</a>
     </main>
 </body>
 </html>
