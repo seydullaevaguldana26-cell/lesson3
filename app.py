@@ -1,6 +1,7 @@
 from flask import Flask,render_template,request,redirect
 
 import sqlite3
+import os
 
 def connect_db():
     my_db=sqlite3.connect('example.db')
@@ -42,10 +43,8 @@ def add_pr():
         add_to_db(name=tovar,price=price,info=info)
         return redirect('/')
 
-    return render_template('add.html')    
-if __name__=='__main__':
-    app.run(debug=True)
-import os
+    return render_template('add.html')
+
 if __name__=='__main__':
     port=int(os.environ.get('PORT',5000))
     app.run(host='0.0.0.0',port=port)
