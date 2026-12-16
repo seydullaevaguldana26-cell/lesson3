@@ -30,7 +30,9 @@ app=Flask(__name__)
 
 @app.route('/')
 def homapage():
-    datas=['Rasul','Guldana','Periza','Shahlo','Roza']
+    db=connect_db()
+    datas=db.execute('SELECT tovar, price, magliwmat FROM users').fetchall()
+    db.close()
     return render_template('home.html',datas=datas)
 @app.route('/add_product',methods=['POST','GET'])
 def add_pr():

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bright Shop | Saytimiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css') }}">
     <style>
         :root {
             font-family: "Segoe UI", Arial, sans-serif;
@@ -158,7 +159,7 @@
         <h1>Bul hazirshe saytimiz korinisi</h1>
         <ul>
         {%  for at in datas  %}
-            <li>{{at}}</li>
+            <li>{{at[0]}} — {{at[1]}} — {{at[2]}}</li>
         {%  endfor  %}
         </ul>
         <a class="add-button" href="/add_product">+ Jańa tovar qosıw</a>
